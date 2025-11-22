@@ -9,7 +9,7 @@
     <ul>
         <?php foreach ($students as $student): ?>
             <li>
-                <?= esc($student['first_name']) ?> (<?= esc($student['last_name']) ?>)
+                <?= esc($student['first_name']) ?> (<?= esc($student['last_name']) ?>) (<?= esc($student['career']) ?>)
                 <a href="/students/edit/<?= $student['id'] ?>">Edit</a> |
                 <a href="/students/delete/<?= $student['id'] ?>">Delete</a>
             </li>

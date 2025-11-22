@@ -11,10 +11,16 @@ $routes->get('students', 'Student::index');
 $routes->get('students/create', 'Student::create');
 $routes->post('students/store', 'Student::store');
 
-// $routes->get('users', 'Users::index');
-// $routes->get('users/create', 'Users::create');
-// $routes->post('users/store', 'Users::store');
-// $routes->get('users/edit/(:num)', 'Users::edit/$1');
-// $routes->post('users/update/(:num)', 'Users::update/$1');
-// $routes->get('users/delete/(:num)', 'Users::delete/$1');
+$routes->get('students/edit/(:num)', 'Student::edit/$1');
+$routes->post('students/update/(:num)', 'Student::update/$1');
+$routes->get('students/delete/(:num)', 'Student::delete/$1');
 
+$routes->get('career/create', 'Career::create');
+$routes->post('career/store', 'Career::store');
+$routes->get('career/edit/(:num)', 'Career::edit/$1');
+$routes->post('career/update/(:num)', 'Career::update/$1');
+$routes->get('career/delete/(:num)', 'Career::delete/$1');
+
+$routes->get('users', 'User::index');
+$routes->get('users/create', 'User::create');
+$routes->post('users/store', 'User::store');

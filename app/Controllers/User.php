@@ -3,13 +3,19 @@
 namespace App\Controllers;
 
 use App\Models\UserModel;
+use App\Models\CareerModel;
 
 class User extends BaseController
 {
     public function index()
     {
-        $model = new UserModel();
-        $data['users'] = $model->findAll();
+        $userModel = new UserModel();
+        $careerModel = new CareerModel(); 
+
+        $data = [
+            'users' => $userModel->findAll(),
+            'careers' => $careerModel->findAll()
+        ];
         return view('users/index', $data);
     }
 
@@ -23,7 +29,7 @@ class User extends BaseController
         $model = new UserModel();
 
         $model->save([
-            'name'  => $this->request->getPost('name'),
+            'name' => $this->request->getPost('name'),
             'email' => $this->request->getPost('email'),
         ]);
 
@@ -42,7 +48,7 @@ class User extends BaseController
         $model = new UserModel();
 
         $model->update($id, [
-            'name'  => $this->request->getPost('name'),
+            'name' => $this->request->getPost('name'),
             'email' => $this->request->getPost('email'),
         ]);
 

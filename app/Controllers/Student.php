@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\StudentModel;
+use App\Models\CareerModel;
 
 class Student extends BaseController
 {
@@ -15,7 +16,10 @@ class Student extends BaseController
 
     public function create()
     {
-        return view('students/create');
+        $careerModel = new CareerModel();
+
+        $data['careers'] = $careerModel->findAll();
+        return view('students/create', $data);
     }
 
     public function store()
@@ -23,19 +27,25 @@ class Student extends BaseController
         $model = new StudentModel();
 
         $model->save([
-            'first_name'  => $this->request->getPost('first_name'),
-            'last_name'  => $this->request->getPost('last_name'),
+            'first_name' => $this->request->getPost('first_name'),
+            'last_name' => $this->request->getPost('last_name'),
             'email' => $this->request->getPost('email'),
+            'career' => $this->request->getPost('career'),
         ]);
 
-        return redirect()->to('/students');
+        return redirect()->to('students');
     }
 
     public function edit($id)
     {
-        $model = new StudentModel();
-        $data['user'] = $model->find($id);
-        return view('users/edit', $data);
+        $studentModel = new StudentModel();
+        $careerModel = new CareerModel();
+
+        $data = [
+            'student' => $studentModel->find($id),
+            'careers' => $careerModel->findAll()
+        ];
+        return view('students/edit', $data);
     }
 
     public function update($id)
@@ -43,11 +53,12 @@ class Student extends BaseController
         $model = new StudentModel();
 
         $model->update($id, [
-            'name'  => $this->request->getPost('name'),
+            'first_name' => $this->request->getPost('first_name'),
             'email' => $this->request->getPost('email'),
+            'career' => $this->request->getPost('career'),
         ]);
 
-        return redirect()->to('/users');
+        return redirect()->to('students');
     }
 
     public function delete($id)
